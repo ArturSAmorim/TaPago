@@ -19,6 +19,7 @@ import com.example.tapago.ui.screen.HomeScreen
 import com.example.tapago.ui.screen.ItemTreinoScreen
 import com.example.tapago.ui.screen.ListaTreinoScreen
 import com.example.tapago.ui.screen.PerfilScreen
+import com.example.tapago.ui.screen.StartScreen
 
 @Composable
 fun ConfiguracaoNav(){
@@ -37,6 +38,7 @@ fun ConfiguracaoNav(){
                             selected = currentRoute == item.route,
                             onClick = { navController.navigate(item.route){
                                 launchSingleTop= true
+                                popUpTo(Rotas.HOME){saveState=true}
                                 restoreState=true
                             } },
                             icon = {
@@ -62,6 +64,9 @@ fun ConfiguracaoNav(){
         ){
             composable(Rotas.HOME) {
                 HomeScreen()
+            }
+            composable(Rotas.START) {
+                StartScreen()
             }
             composable(Rotas.TREINO) {
                 ListaTreinoScreen(onTreinoClick = { treino ->
