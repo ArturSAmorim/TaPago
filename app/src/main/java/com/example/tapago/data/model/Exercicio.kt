@@ -8,5 +8,5 @@ data class Exercicio(
     val carga:Int,
     val tempoExecucao:Int,
     val tempoDescanso:Int,
-    var concluido: Boolean= false
+    val concluido: Boolean= false
 )
