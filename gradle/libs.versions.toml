@@ -12,7 +12,7 @@ espressoCoreVersion = "3.7.0"
 navigationCompose = "2.9.8"
 foundationLayout = "1.11.4"
 room = "2.8.4"
-ksp = "2.3.1"
+ksp = "2.3.6"
 
 [libraries]
 androidx-compose-material-icons-core = { group = "androidx.compose.material", name = "material-icons-core" }

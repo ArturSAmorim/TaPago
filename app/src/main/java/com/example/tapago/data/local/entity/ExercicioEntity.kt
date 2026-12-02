@@ -2,6 +2,7 @@ package com.example.tapago.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.ForeignKey
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "exercicios",
@@ -12,7 +13,8 @@ import androidx.room.PrimaryKey
                 childColumns = ["treinoId"],
                 onDelete = ForeignKey.CASCADE
             )
-        ])
+        ],
+    indices = [Index("treinoId")])
 data class ExercicioEntity(
     @PrimaryKey(autoGenerate = true) val id: Int=0,
     val treinoId: Int,
