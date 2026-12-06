@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import androidx.sqlite.SQLiteConnection
 import com.example.tapago.data.local.dao.TreinoDao
 import com.example.tapago.data.local.entity.ExercicioEntity
 import com.example.tapago.data.local.entity.TreinoEntity
