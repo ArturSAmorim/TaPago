@@ -31,12 +31,13 @@ import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.tapago.ui.viewmodel.TreinoViewModel
+import com.example.tapago.ui.viewmodels.TreinoViewModel
+import com.example.tapago.ui.viewmodels.rememberContainer
 
 
 @Composable
 fun ListaTreinoScreen(onTreinoClick: (Treino) -> Unit,
-                      viewModels: TreinoViewModel= viewModel()) {
+                      viewModels: TreinoViewModel = viewModel(factory = TreinoViewModel.fabrica(rememberContainer()))) {
     val treinos by viewModels.treinos.collectAsState()
 
 

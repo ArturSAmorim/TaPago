@@ -1,4 +1,4 @@
-package com.example.tapago.ui.viewmodel
+package com.example.tapago.ui.viewmodels
 
 import androidx.lifecycle.ViewModel
 import com.example.tapago.data.model.Exercicio
