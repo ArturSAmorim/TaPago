@@ -35,18 +35,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.tapago.data.model.Exercicio
-import com.example.tapago.ui.viewmodels.ExercicoViewModel
-import com.example.tapago.data.model.ListTreinotest.ListaDeTreino1
+import com.example.tapago.ui.viewmodels.DetalheTreinoViewModel
+import com.example.tapago.ui.viewmodels.rememberContainer
 
 @Composable
 fun ItemTreinoScreen(
     treinoId:Int,
     onBackClick:()-> Unit,
-    viewModel: ExercicoViewModel = viewModel(),
-) {
+    viewModel: DetalheTreinoViewModel = viewModel(
+        factory = DetalheTreinoViewModel.fabrica(rememberContainer(), treinoId)
+)) {
+    val treino by viewModel.treino.collectAsState()
 
-    val treino = ListaDeTreino1.find { it.id == treinoId }
-    val exercicios by viewModel.exercicios.collectAsState()
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -89,7 +89,7 @@ fun ItemTreinoScreen(
         ) {
             items(treino?.exercicios ?: emptyList()) { exercicio ->
                 CardTExercicio(exercicio = exercicio,
-                    onIniciarClick = {viewModel.adicionarExercicio(exercicio)}
+                    onIniciarClick = {}
                 )
 
 
