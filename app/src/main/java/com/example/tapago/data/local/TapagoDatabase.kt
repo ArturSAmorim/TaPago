@@ -9,10 +9,12 @@ import com.example.tapago.data.local.entity.ExercicioEntity
 import com.example.tapago.data.local.entity.TreinoEntity
 import com.example.tapago.data.model.ListTreinotest
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.example.tapago.data.local.entity.SeriesRegistradaEntity
+import com.example.tapago.data.local.entity.SessaoEntity
 
 @Database(
-    entities = [TreinoEntity::class, ExercicioEntity::class],
-    version = 1,
+    entities = [TreinoEntity::class, ExercicioEntity::class, SessaoEntity::class, SeriesRegistradaEntity::class],
+    version = 2,
     exportSchema = false
 )
 abstract class TaPagoDatabase : RoomDatabase(){
