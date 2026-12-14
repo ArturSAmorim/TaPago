@@ -9,6 +9,7 @@ import com.example.tapago.data.local.entity.ExercicioEntity
 import com.example.tapago.data.local.entity.TreinoEntity
 import com.example.tapago.data.model.ListTreinotest
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.example.tapago.data.local.dao.SessaoDao
 import com.example.tapago.data.local.entity.SeriesRegistradaEntity
 import com.example.tapago.data.local.entity.SessaoEntity
 
@@ -20,7 +21,7 @@ import com.example.tapago.data.local.entity.SessaoEntity
 abstract class TaPagoDatabase : RoomDatabase(){
 
     abstract fun treinoDao(): TreinoDao
-
+    abstract fun sessaoDao(): SessaoDao
     companion object{
         fun criar(context: Context): TaPagoDatabase= Room.databaseBuilder(context, TaPagoDatabase::class.java,"tapago.db")
             .addCallback(CargaInicial)
