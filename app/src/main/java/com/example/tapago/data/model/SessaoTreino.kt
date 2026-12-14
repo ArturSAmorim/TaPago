@@ -1,10 +1,19 @@
 package com.example.tapago.data.model
 
-import android.icu.util.LocaleData
 
 data class SessaoTreino(
-    val treino: Treino,
-    val data: LocaleData,
-    ) {
+    val id:Int=0,
+    val treinoId:Int?,
+    val treinoNome:String,
+    val inicio:Long,
+    val fim:Long,
+    val series:List<SerieRegistrada>
+)
 
-}
+
+data class SerieRegistrada(
+    val exercicioNome:String,
+    val numero: Int,
+    val repeticoes: Int,
+    val carga:Int
+)
