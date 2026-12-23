@@ -1,6 +1,9 @@
 package com.example.tapago.ui.viewmodels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.tapago.AppContainer
 import com.example.tapago.data.model.Treino
 import com.example.tapago.data.repository.SessaoRepository
 import com.example.tapago.data.repository.TreinoRepository
@@ -38,6 +41,11 @@ class ExecucaoViewModel(private val repoTreino: TreinoRepository, treinoId:Int,p
             treino.nome,
             exercicios = treinoUi
         )
+    }
+    companion object{
+        fun fabrica (container: AppContainer, treinoId:Int)= viewModelFactory {
+            initializer { ExecucaoViewModel(container.treinoRepository,treinoId,container.sessaoRepository) }
+        }
     }
 
 }
